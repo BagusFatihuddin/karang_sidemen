@@ -68,8 +68,10 @@ class DestinationController extends Controller
             function () use ($destination, $request) {
                 $lookup = Destination::active()
                     ->with('images', 'dailyVisits')
-                    ->where('slug', $destination)
-                    ->orWhere('id', $destination)
+                    ->where(function ($query) use ($destination) {
+                        $query->where('slug', $destination)
+                            ->orWhere('id', $destination);
+                    })
                     ->firstOrFail();
 
                 return json_decode(

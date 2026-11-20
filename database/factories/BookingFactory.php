@@ -36,7 +36,7 @@ class BookingFactory extends Factory
             'checkout_date' => fake()->optional()->passthrough(
                 fake()->dateTimeBetween(
                     $checkinDate,
-                    '+7 days'
+                    $checkinDate . ' +7 days'
                 )->format('Y-m-d')
             ),
 

@@ -540,35 +540,64 @@ export default function ExperienceConceptPage() {
                 <section className="concept-hero">
                     <div className="concept-hero__image" aria-hidden="true" />
                     <div className="concept-hero__shade" aria-hidden="true" />
-                    <div className="concept-hero__content">
-                        <p>
-                            {settingValue(
-                                settings,
-                                "homepage_hero_eyebrow",
-                                "POKDARWIS Karang Sidemen",
-                            )}
-                        </p>
-                        <h1>
-                            <span>
-                                {settingValue(
-                                    settings,
-                                    "homepage_hero_title_line_1",
-                                    "Karang",
-                                )}
-                            </span>
-                            <span>
-                                {settingValue(
-                                    settings,
-                                    "homepage_hero_title_line_2",
-                                    "Sidemen",
-                                )}
-                            </span>
-                        </h1>
-                        <div className="concept-hero__bottom">
+
+                    <div className="concept-hero__wrapper">
+                        <div className="concept-hero__content">
                             <p>
-                                {settings?.tagline ||
-                                    "Desa wisata alam di kaki Rinjani dengan danau, air terjun, hutan, budaya lokal, dan pengalaman camping."}
+                                {settingValue(
+                                    settings,
+                                    "homepage_hero_eyebrow",
+                                    "Desa wisata, bukan satu spot",
+                                )}
                             </p>
+                            <h1>
+                                <span>
+                                    {settingValue(
+                                        settings,
+                                        "homepage_hero_title_line_1",
+                                        "Karang",
+                                    )}
+                                </span>
+                                <span>
+                                    {settingValue(
+                                        settings,
+                                        "homepage_hero_title_line_2",
+                                        "Sidemen",
+                                    )}
+                                </span>
+                            </h1>
+                            <div className="concept-hero__bottom">
+                                <p>
+                                    {settings?.tagline ||
+                                        "Desa wisata alam di kaki Rinjani dengan danau, air terjun, hutan, budaya lokal, dan pengalaman camping."}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="concept-hero__showcase">
+                            {featuredDestinations
+                                .slice(0, 4)
+                                .map((destination, index) => (
+                                    <Link
+                                        to={`/destinasi/${destination.id}`}
+                                        className={`concept-showcase-card concept-showcase-card--masonry-${index + 1}`}
+                                        key={destination.id}
+                                        aria-label={`Buka detail ${destination.name}`}
+                                    >
+                                        <img
+                                            src={getImageUrl(destination)}
+                                            alt=""
+                                        />
+                                        <div className="concept-showcase-card__overlay" />
+                                        <div className="concept-showcase-card__content">
+                                            <span className="concept-showcase-card__type">
+                                                {destination.destination_type ||
+                                                    "Destinasi"}
+                                            </span>
+                                            <h3>{destination.name}</h3>
+                                        </div>
+                                    </Link>
+                                ))}
                         </div>
                     </div>
 
@@ -594,22 +623,6 @@ export default function ExperienceConceptPage() {
                             </div>
                         </Link>
                     )}
-
-                    {featuredDestinations
-                        .slice(0, 2)
-                        .map((destination, index) => (
-                            <Link
-                                to={`/destinasi/${destination.id}`}
-                                className={`concept-floating-card concept-floating-card--${
-                                    index === 0 ? "one" : "two"
-                                }`}
-                                key={destination.id}
-                                aria-label={`Buka detail ${destination.name}`}
-                            >
-                                <img src={getImageUrl(destination)} alt="" />
-                                <span>{destination.name}</span>
-                            </Link>
-                        ))}
                 </section>
 
                 <section id="reels" className="concept-reel" ref={reelRef}>

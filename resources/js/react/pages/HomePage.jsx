@@ -150,29 +150,86 @@ export default function HomePage() {
                     aria-hidden="true"
                 />
 
-                <div className="home-hero__content">
-                    <p className="home-hero__eyebrow">Hidden nature escape</p>
+                <div className="home-hero__wrapper">
+                    <div className="home-hero__content">
+                        <p className="home-hero__eyebrow">
+                            Desa wisata, bukan satu spot
+                        </p>
 
-                    {settingsLoading ? (
-                        <div className="home-skeleton home-skeleton--hero" />
-                    ) : (
-                        <>
-                            <h1>{villageName}</h1>
-                            <p className="home-hero__tagline">{tagline}</p>
-                            <div className="home-hero__actions">
-                                <Link to="/destinasi" className="home-button">
-                                    Jelajahi Karang Sidemen
-                                </Link>
+                        {settingsLoading ? (
+                            <div className="home-skeleton home-skeleton--hero" />
+                        ) : (
+                            <>
+                                <h1>{villageName}</h1>
+                                <p className="home-hero__tagline">{tagline}</p>
+                                <div className="home-hero__actions">
+                                    <Link
+                                        to="/destinasi"
+                                        className="home-button"
+                                    >
+                                        Jelajahi {villageName}
+                                    </Link>
 
-                                <a
-                                    href="#hidden-paradise"
-                                    className="home-button home-button--ghost"
-                                >
-                                    Lihat Reveal
-                                </a>
+                                    <a
+                                        href="#hidden-paradise"
+                                        className="home-button home-button--ghost"
+                                    >
+                                        Lihat Reveal
+                                    </a>
+                                </div>
+                            </>
+                        )}
+                    </div>
+
+                    <div className="home-hero__showcase">
+                        {destinationsLoading ? (
+                            <>
+                                <div className="home-skeleton home-skeleton--showcase" />
+                                <div className="home-skeleton home-skeleton--showcase" />
+                            </>
+                        ) : (
+                            <div
+                                className="home-hero__cards"
+                                aria-label="Kartu destinasi unggulan"
+                            >
+                                {destinationItems
+                                    .slice(0, 4)
+                                    .map((destination) => (
+                                        <article
+                                            key={destination.id}
+                                            className="home-hero-card"
+                                        >
+                                            {destination.thumbnail_url ? (
+                                                <img
+                                                    src={
+                                                        destination.thumbnail_url
+                                                    }
+                                                    alt={destination.name}
+                                                />
+                                            ) : (
+                                                <div className="home-hero-card__fallback">
+                                                    {destination.name}
+                                                </div>
+                                            )}
+                                            <div
+                                                className="home-hero-card__overlay"
+                                                aria-hidden="true"
+                                            />
+                                            <div className="home-hero-card__content">
+                                                {destination.destination_type && (
+                                                    <span className="home-hero-card__type">
+                                                        {
+                                                            destination.destination_type
+                                                        }
+                                                    </span>
+                                                )}
+                                                <h3>{destination.name}</h3>
+                                            </div>
+                                        </article>
+                                    ))}
                             </div>
-                        </>
-                    )}
+                        )}
+                    </div>
                 </div>
 
                 <div

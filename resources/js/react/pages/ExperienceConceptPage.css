@@ -89,7 +89,7 @@
     min-height: 116vh;
     isolation: isolate;
     display: grid;
-    align-items: end;
+    place-items: center;
     color: #faffef;
     background: #103726;
     overflow: hidden;
@@ -98,14 +98,6 @@
 .concept-page--no-reviews .concept-hero {
     min-height: 126vh;
     padding-bottom: 12vh;
-}
-
-.concept-page--no-reviews .concept-floating-card--one {
-    bottom: 38vh;
-}
-
-.concept-page--no-reviews .concept-floating-card--two {
-    bottom: 20vh;
 }
 
 .concept-hero__image,
@@ -142,12 +134,29 @@
         );
 }
 
-.concept-hero__content {
+.concept-hero__wrapper {
     position: relative;
     z-index: 6;
     width: min(1120px, calc(100% - 40px));
     margin: 0 auto;
-    padding: 146px min(430px, 38vw) 170px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 52px;
+    align-items: center;
+    padding: 0;
+}
+
+.concept-hero__content {
+    min-width: 0;
+    padding-top: 72px;
+}
+
+.concept-hero__showcase {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .concept-hero__content > p,
@@ -163,16 +172,18 @@
 .concept-hero h1 {
     max-width: 680px;
     margin: 0;
-    display: grid;
+    display: block;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(72px, 10.6vw, 146px);
-    line-height: 0.82;
+    font-size: clamp(48px, 6.8vw, 96px);
+    line-height: 1.1;
     letter-spacing: 0;
     text-shadow: 0 22px 80px rgba(0, 0, 0, 0.28);
+    text-align: left;
 }
 
 .concept-hero h1 span:last-child {
-    margin-left: clamp(28px, 8vw, 112px);
+    display: block;
+    margin-left: 0;
     color: #ffe38b;
     transform: translateX(calc(var(--page-progress) * -42px));
 }
@@ -215,6 +226,128 @@
     transform: translateY(-2px);
     box-shadow: 0 28px 72px rgba(4, 24, 18, 0.34);
 }
+
+/* Showcase Cards in Hero */
+.concept-hero__showcase {
+    position: relative;
+    min-height: 420px;
+    display: block;
+    justify-content: end;
+    padding-right: 20px;
+}
+
+.concept-showcase-card {
+    position: absolute;
+    z-index: 2;
+    width: 186px;
+    border-radius: 18px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #173b31;
+    box-shadow: 0 18px 58px rgba(0, 0, 0, 0.32);
+    text-decoration: none;
+    transition:
+        transform 260ms ease,
+        box-shadow 260ms ease;
+    color: #fff;
+    display: block;
+}
+
+/* Staggered masonry sizing */
+.concept-showcase-card--masonry-1 {
+    height: 320px; /* tall Danau Biru */
+    left: 18px;
+    top: 18px;
+}
+
+.concept-showcase-card--masonry-4 {
+    height: 220px;
+    left: 18px;
+    top: 360px;
+}
+
+.concept-showcase-card--masonry-2 {
+    height: 240px;
+    left: 224px;
+    top: 44px;
+}
+
+.concept-showcase-card--masonry-3 {
+    height: 270px;
+    left: 224px;
+    top: 308px;
+}
+
+.concept-showcase-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.4);
+}
+
+.concept-showcase-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease;
+    filter: none;
+    opacity: 1;
+}
+
+.concept-showcase-card:hover img {
+    transform: scale(1.05);
+}
+
+.concept-showcase-card__overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 48%;
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.45) 55%,
+        rgba(0, 0, 0, 0.72) 100%
+    );
+}
+
+.concept-showcase-card__content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 18px;
+    z-index: 2;
+    display: grid;
+    gap: 10px;
+    align-content: end;
+    justify-items: start;
+}
+
+.concept-showcase-card__type {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 950;
+    color: #bde9df;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+.concept-showcase-card h3 {
+    margin: 0;
+    color: #faffef;
+    font-size: 18px;
+    font-weight: 950;
+    line-height: 1.15;
+    letter-spacing: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    text-shadow: 0 12px 44px rgba(0, 0, 0, 0.35);
+}
+
+/* removed absolute positioning variants to prevent overlap */
 
 .concept-floating-card {
     position: absolute;
@@ -1214,6 +1347,49 @@
 }
 
 @media (max-width: 760px) {
+    /* Mobile: replace absolute masonry with clean single-column stack */
+    .concept-hero__showcase {
+        position: relative;
+        min-height: auto;
+        padding-right: 0;
+    }
+
+    .concept-showcase-card {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 auto;
+        border-radius: 16px;
+    }
+
+    .concept-showcase-card img {
+        position: relative;
+        height: 180px;
+    }
+
+    .concept-showcase-card__content {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
+
+    .concept-showcase-card__overlay {
+        height: 55%;
+        bottom: 0;
+    }
+
+    .concept-showcase-card--masonry-1,
+    .concept-showcase-card--masonry-2,
+    .concept-showcase-card--masonry-3,
+    .concept-showcase-card--masonry-4 {
+        height: auto;
+        left: auto;
+        top: auto;
+    }
+
     .concept-nav {
         top: 10px;
         width: calc(100% - 28px);
@@ -1253,6 +1429,11 @@
         overflow: hidden;
     }
 
+    .concept-hero__wrapper {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
     .concept-hero__image {
         background-position: 54% center;
         transform: scale(calc(1.18 - (var(--page-progress) * 0.05)))
@@ -1283,7 +1464,17 @@
     .concept-hero__content {
         width: calc(100% - 32px);
         max-width: 420px;
-        padding: 104px 0 330px;
+        padding: 104px 0 0;
+    }
+
+    .concept-hero__showcase {
+        min-height: 320px;
+        padding: 24px 0;
+    }
+
+    .concept-showcase-card {
+        width: 160px;
+        height: 210px;
     }
 
     .concept-hero__content > p,
@@ -1294,13 +1485,15 @@
 
     .concept-hero h1 {
         max-width: 100%;
-        font-size: clamp(46px, 16.7vw, 72px);
-        line-height: 0.9;
+        display: block;
+        font-size: clamp(42px, 14vw, 64px);
+        line-height: 1.1;
         overflow-wrap: normal;
     }
 
     .concept-hero h1 span:last-child {
-        margin-left: clamp(10px, 6vw, 24px);
+        display: block;
+        margin-left: 0;
         transform: translateX(calc(var(--page-progress) * -10px));
     }
 
@@ -1343,6 +1536,15 @@
     .concept-floating-card span {
         font-size: 11px;
         line-height: 1.15;
+    }
+
+    .concept-showcase-card {
+        width: 150px;
+        height: 200px;
+    }
+
+    .concept-showcase-card h3 {
+        font-size: 14px;
     }
 
     .concept-floating-card--one {
